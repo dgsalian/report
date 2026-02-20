@@ -1,0 +1,46 @@
+[build-system]
+requires = ["hatchling>=1.25.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "ticklake"
+version = "0.1.0"
+description = "Fail-safe local DhanHQ tick ingestion and analytics stack."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Ticklake Team" }]
+dependencies = [
+  "asyncpg>=0.30.0",
+  "fastapi>=0.115.0",
+  "orjson>=3.10.0",
+  "prometheus-client>=0.21.0",
+  "pyarrow>=20.0.0",
+  "pydantic>=2.11.0",
+  "pydantic-settings>=2.8.0",
+  "python-dotenv>=1.0.1",
+  "typer>=0.16.0",
+  "uvicorn>=0.35.0",
+  "websockets>=15.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.3.0",
+  "pytest-asyncio>=0.25.0",
+  "ruff>=0.11.0",
+]
+
+[project.scripts]
+ticklake = "ticklake.cli:app"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/ticklake"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"

@@ -1,0 +1,21 @@
+services:
+  timescaledb:
+    image: timescale/timescaledb:latest-pg16
+    container_name: ticklake-timescaledb
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ticklake
+      POSTGRES_PASSWORD: ticklake
+      POSTGRES_DB: ticklake
+    ports:
+      - "5432:5432"
+    volumes:
+      - timescale_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ticklake -d ticklake"]
+      interval: 10s
+      timeout: 5s
+      retries: 8
+
+volumes:
+  timescale_data:
